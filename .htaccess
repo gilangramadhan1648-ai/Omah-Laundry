@@ -1,0 +1,17 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct web access to config, database, includes, pages, and dot files
+  RewriteRule ^(config|database|includes|pages)/ - [F,L]
+  RewriteRule ^(\.env|\.env\.example|router\.php)$ - [F,L]
+
+  # Serve existing files and directories directly (e.g., assets/, api/)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Route all other paths to front controller index.php
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
