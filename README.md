@@ -31,7 +31,7 @@ Aplikasi manajemen operasional laundry dan pelacakan status pesanan pelanggan un
 ├── config/
 │   └── database.php           # Konfigurasi koneksi MySQL PDO & loader .env
 ├── database/
-│   └── omah_laundry.sql       # Skema database, relasi, dan data awal (seed)
+│   └── omahlaundry.sql       # Skema database, relasi, dan data awal (seed)
 ├── includes/                  # Helper, autentikasi session/CSRF, repository PDO, komponen UI
 ├── pages/                     # Halaman publik, admin, dan karyawan
 ├── .env                       # Konfigurasi environment (DB & ADMIN_PASSCODE opsional)
@@ -46,11 +46,11 @@ Aplikasi manajemen operasional laundry dan pelacakan status pesanan pelanggan un
 ### 1. Persiapan Database MySQL
 
 1. Jalankan layanan **MySQL** (via XAMPP Control Panel / Manager atau MySQL Server).
-2. Import file SQL `database/omah_laundry.sql` ke MySQL:
-   - **Via phpMyAdmin (XAMPP):** Buka `http://localhost/phpmyadmin`, pilih tab **Import**, lalu pilih file `database/omah_laundry.sql` dan klik **Go**.
+2. Import file SQL `database/omahlaundry.sql` ke MySQL:
+   - **Via phpMyAdmin (XAMPP):** Buka `http://localhost/phpmyadmin`, pilih tab **Import**, lalu pilih file `database/omahlaundry.sql` dan klik **Go**.
    - **Via Terminal / CLI:**
      ```bash
-     mysql -u root < database/omah_laundry.sql
+     mysql -u root < database/omahlaundry.sql
      ```
    File tersebut akan otomatis membuat database `omah_laundry`, seluruh tabel (`users`, `customers`, `orders`, `settings`), relasi foreign key, dan data contoh (`OMH-202612-101` s/d `OMH-202612-105`).
 
@@ -74,7 +74,7 @@ Aplikasi manajemen operasional laundry dan pelacakan status pesanan pelanggan un
    ```
 
 #### Opsi B — Menggunakan PHP Built-in Server
-1. Pastikan MySQL sudah berjalan dan `database/omah_laundry.sql` sudah di-import.
+1. Pastikan MySQL sudah berjalan dan `database/omahlaundry.sql` sudah di-import.
 2. Jalankan perintah berikut dari root folder project:
    ```bash
    php -S 127.0.0.1:8000 router.php
